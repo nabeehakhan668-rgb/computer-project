@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeoFuture 2035</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Orbitron',sans-serif;
+}
+
+body{
+    height:100vh;
+    background:linear-gradient(-45deg,#0f0c29,#1a0033,#000814,#000000);
+    background-size:400% 400%;
+    animation:gradientMove 12s ease infinite;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    font-size:3rem;
+    text-shadow:0 0 20px #9d00ff,0 0 40px #00f7ff;
+    margin-bottom:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(157,0,255,0.6);
+    transition:0.4s;
+    width:350px;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 40px #00f7ff;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 30px;
+    border-radius:30px;
+    border:2px solid #9d00ff;
+    background:transparent;
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    box-shadow:0 0 15px #9d00ff;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#9d00ff;
+    box-shadow:0 0 30px #9d00ff,0 0 60px #00f7ff;
+}
+
+/* AI Panel */
+
+#aiPanel{
+    margin-top:20px;
+    display:none;
+    text-align:left;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:10px;
+    border:none;
+    outline:none;
+}
+
+.chatBox{
+    height:120px;
+    overflow-y:auto;
+    margin-top:10px;
+    font-size:0.9rem;
+}
+
+.user{
+    color:#00f7ff;
+}
+
+.ai{
+    color:#9d00ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>NeoFuture 2035</h1>
+
+    <div class="card">
+        <p>Welcome to the Advanced Interactive Future Website</p>
+        <button onclick="activateAI()">Activate AI</button>
+
+        <div id="aiPanel">
+            <div class="chatBox" id="chatBox"></div>
+            <input type="text" id="userInput" placeholder="Type your message..." onkeydown="if(event.key==='Enter') sendMessage()">
+        </div>
+    </div>
+</div>
+
+<script>
+
+function activateAI(){
+    document.getElementById("aiPanel").style.display = "block";
+}
+
+function sendMessage(){
+    let input = document.getElementById("userInput");
+    let chatBox = document.getElementById("chatBox");
+
+    if(input.value.trim() === "") return;
+
+    chatBox.innerHTML += "<div class='user'>You: " + input.value + "</div>";
+
+    let reply = getAIResponse(input.value);
+    chatBox.innerHTML += "<div class='ai'>AI: " + reply + "</div>";
+
+    input.value = "";
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function getAIResponse(message){
+    message = message.toLowerCase();
+
+    if(message.includes("hello"))
+        return "Welcome to 2035 🚀";
+    else if(message.includes("who are you"))
+        return "I am NeoFuture AI System 🤖";
+    else if(message.includes("future"))
+        return "The future is digital, intelligent and limitless 🌌";
+    else
+        return "Processing your futuristic request...";
+}
+
+</script>
+
+</body>
+</html>
